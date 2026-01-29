@@ -1,0 +1,23 @@
+version: '3.8'
+# Connection String: postgres://mode:mode123@localhost:5432/mode
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mode
+      POSTGRES_PASSWORD: mode123
+      POSTGRES_DB: mode
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mode"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
